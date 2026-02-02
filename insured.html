@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insured In Love - Insurance Solutions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <div class="logo">Insured In Love</div>
+      <ul class="menu">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Get a Quote</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Protect the Ones You Love.</h1>
+    <p>Life Insurance | Mortgage Protection | Final Expenses | IUL Products</p>
+    <a href="#contact" class="cta">Get Coverage Today</a>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="services">
+    <h2>Our Services</h2>
+    <div class="service-grid">
+      <div class="card">
+        <h3>Mortgage Protection</h3>
+        <p>Keep your home and family safe with affordable mortgage protection solutions.</p>
+      </div>
+      <div class="card">
+        <h3>Final Expense</h3>
+        <p>Covers end-of-life expenses and provides peace of mind for loved ones.</p>
+      </div>
+      <div class="card">
+        <h3>Term & Whole Life</h3>
+        <p>Flexible life insurance options that fit your family and future goals.</p>
+      </div>
+      <div class="card">
+        <h3>IUL Retirement Solutions</h3>
+        <p>Tax-advantaged retirement and income protection with Index Universal Life.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <p>
+      I’m dedicated to helping families protect their future with simple, affordable, 
+      and powerful life insurance solutions. With access to over 40+ carriers, I provide 
+      options tailored to your needs — not the company’s.
+    </p>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h2>Get Your Free Quote</h2>
+    <form id="contactForm">
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email Address" required>
+      <input type="tel" name="phone" placeholder="Phone Number" required>
+      <textarea name="message" placeholder="Tell us what coverage you're interested in"></textarea>
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Insured In Love. All rights reserved.</p>
+  </footer>
+
+</body>
+  <script>
+    (function(){
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit', async function(e){
+        e.preventDefault();
+        const data = {
+          name: form.elements['name'].value,
+          email: form.elements['email'].value,
+          phone: form.elements['phone'].value,
+          message: form.elements['message'].value
+        };
+        try{
+          const res = await fetch('/send', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+            if(res.ok){
+              alert('Message sent — thank you!');
+              form.reset();
+            } else {
+              let bodyText = res.statusText;
+              try {
+                const body = await res.json();
+                bodyText = body.error || body.details || JSON.stringify(body);
+              } catch(parseErr){
+                bodyText = await res.text().catch(()=>res.statusText);
+              }
+              alert('Send failed: ' + bodyText);
+            }
+        } catch(err){
+          alert('Network error: ' + err.message);
+        }
+      });
+    })();
+  </script>
+</html>
